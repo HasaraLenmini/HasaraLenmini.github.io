@@ -1702,3 +1702,70 @@ a {
     }
 
 }
+/* CUSTOM CURSOR */
+
+@media (hover: hover) and (pointer: fine) {
+
+    body {
+        cursor: none;
+    }
+
+    a, button, input, textarea {
+        cursor: none;
+    }
+
+    .custom-cursor {
+        width: 35px;
+        height: 35px;
+        border: 2px solid #a855f7;
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s, height 0.2s,
+                    background 0.2s;
+        box-shadow: 0 0 15px #a855f7;
+    }
+
+    .cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: #d8b4fe;
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 100000;
+        transform: translate(-50%, -50%);
+    }
+
+    .custom-cursor.hover {
+        width: 55px;
+        height: 55px;
+        background: rgba(168, 85, 247, 0.15);
+    }
+
+    .click-ripple {
+        position: fixed;
+        width: 15px;
+        height: 15px;
+        border: 2px solid #c084fc;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99998;
+        transform: translate(-50%, -50%);
+        animation: cursorRipple 0.6s ease-out forwards;
+    }
+
+    @keyframes cursorRipple {
+        to {
+            width: 65px;
+            height: 65px;
+            opacity: 0;
+        }
+    }
+}
