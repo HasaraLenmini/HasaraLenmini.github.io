@@ -318,3 +318,45 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+// CUSTOM CURSOR ANIMATION
+
+const customCursor = document.querySelector(".custom-cursor");
+const cursorDot = document.querySelector(".cursor-dot");
+
+if (
+    customCursor &&
+    cursorDot &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+) {
+    document.addEventListener("mousemove", (e) => {
+        customCursor.style.left = e.clientX + "px";
+        customCursor.style.top = e.clientY + "px";
+
+        cursorDot.style.left = e.clientX + "px";
+        cursorDot.style.top = e.clientY + "px";
+    });
+
+    document.querySelectorAll("a, button").forEach((element) => {
+        element.addEventListener("mouseenter", () => {
+            customCursor.classList.add("hover");
+        });
+
+        element.addEventListener("mouseleave", () => {
+            customCursor.classList.remove("hover");
+        });
+    });
+
+    document.addEventListener("click", (e) => {
+        const ripple = document.createElement("span");
+
+        ripple.className = "click-ripple";
+        ripple.style.left = e.clientX + "px";
+        ripple.style.top = e.clientY + "px";
+
+        document.body.appendChild(ripple);
+
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    });
+}
